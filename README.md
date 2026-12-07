@@ -1,0 +1,34 @@
+# tidy — a first Rust project
+
+A tiny command-line file organizer. It sorts the files in a folder into
+subfolders named after their extension: `photo.png` → `png/`, `notes.pdf` →
+`pdf/`, files with no extension → `misc/`. Hidden files and subfolders are
+left alone, and it never overwrites — a clash becomes `notes (1).pdf`.
+
+Pure standard library, no external crates, so it builds fast and runs the
+same on Linux, macOS and Windows.
+
+## Run it
+
+```sh
+cargo run -- --dry-run                 # preview on the current folder
+cargo run -- ~/Downloads --dry-run     # preview on Downloads, moves nothing
+cargo run -- ~/Downloads               # actually sort Downloads
+cargo build --release                  # optimized binary at target/release/tidy
+```
+
+## On your Windows PC
+
+1. Install Rust from https://rustup.rs (run `rustup-init.exe`, accept the defaults),
+   then close and reopen your terminal.
+2. Copy this folder to your PC, open a terminal in it, and run the same
+   `cargo run` commands above. `cargo run -- ~\Downloads --dry-run` works
+   there too — try the dry run first.
+
+## What it teaches
+
+- `Result` + `?` for error handling — Rust has no exceptions and no nulls.
+- `PathBuf` / `Path` — file paths that work on every OS.
+- `match` and `Option` instead of long if/else chains.
+- The borrow checker in miniature: everything here is owned, moved or
+  borrowed, and the compiler checks it before the program ever runs.
