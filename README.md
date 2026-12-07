@@ -104,3 +104,17 @@ tidy never overwrites a file. If a file with the same name is already in the des
 - Third copy: `notes (2).pdf`
 
 The same rule applies to files with no extension: `notes`, `notes (1)`, `notes (2)`.
+
+## How to run from source
+
+If you have the source code and Rust installed, you can run tidy without installing it first:
+
+```sh
+git clone https://github.com/xi3ju/tidy.git
+cd tidy
+cargo run -- .
+```
+
+- `cargo run -- <folder>` builds tidy (if needed) and runs it on `<folder>`.
+- Preview first with a dry run: `cargo run -- --dry-run .`
+- To build a binary you can use again and again, run `cargo build --release`; the binary is at `target/release/tidy`.
