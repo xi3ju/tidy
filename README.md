@@ -29,6 +29,12 @@ cargo run -- ~/Downloads               # actually sort Downloads
 cargo build --release                  # optimized binary at target/release/tidy
 ```
 
+## Install it
+
+`cargo install --path .`
+
+That puts a `tidy` binary on your PATH, so you can run `tidy --dry-run` from anywhere. Requires a stable Rust toolchain (install from https://rustup.rs).
+
 ## On your Windows PC
 
 1. Install Rust from https://rustup.rs (run `rustup-init.exe`, accept the defaults),
