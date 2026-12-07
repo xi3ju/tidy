@@ -118,3 +118,10 @@ cargo run -- .
 - `cargo run -- <folder>` builds tidy (if needed) and runs it on `<folder>`.
 - Preview first with a dry run: `cargo run -- --dry-run .`
 - To build a binary you can use again and again, run `cargo build --release`; the binary is at `target/release/tidy`.
+
+## Troubleshooting
+
+- `folder not found: <path>` -- tidy cannot find the folder you named. Check the spelling and the path, and run it from the right directory.
+- Nothing moved -- files already inside a subfolder are not touched, and hidden files (names starting with `.`) are skipped. Run with `--dry-run` first to see what tidy plans to do.
+- A file ended up as `name (1).pdf` -- a file with that name was already in the destination folder, so tidy renamed the new one instead of overwriting it.
+- `cargo` is not found -- install Rust (which includes cargo) from https://rustup.rs, then try again.
