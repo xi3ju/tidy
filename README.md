@@ -8,6 +8,18 @@ left alone, and it never overwrites — a clash becomes `notes (1).pdf`.
 Pure standard library, no external crates, so it builds fast and runs the
 same on Linux, macOS and Windows.
 
+## Example
+
+Before:
+
+Downloads/ with photo.png, notes.pdf, song.mp3
+
+After `cargo run -- ~/Downloads`:
+
+Downloads/png/photo.png, pdf/notes.pdf, mp3/song.mp3
+
+Run with `--dry-run` first to preview the moves.
+
 ## Run it
 
 ```sh
