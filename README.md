@@ -94,3 +94,13 @@ tidy --dry-run .
 - No folders are created and no files are moved.
 - The summary at the end says how many files it `would move` and how many it skipped.
 - Run the same command without `--dry-run` to actually move the files.
+
+## What happens with duplicate file names
+
+tidy never overwrites a file. If a file with the same name is already in the destination folder, tidy adds a number in brackets before the extension:
+
+- First copy: `notes.pdf`
+- Second copy: `notes (1).pdf`
+- Third copy: `notes (2).pdf`
+
+The same rule applies to files with no extension: `notes`, `notes (1)`, `notes (2)`.
