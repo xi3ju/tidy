@@ -1,12 +1,19 @@
-# tidy — a first Rust project
+# tidy â a first Rust project
 
 A tiny command-line file organizer. It sorts the files in a folder into
-subfolders named after their extension: `photo.png` → `png/`, `notes.pdf` →
-`pdf/`, files with no extension → `misc/`. Hidden files and subfolders are
-left alone, and it never overwrites — a clash becomes `notes (1).pdf`.
+subfolders named after their extension: `photo.png` â `png/`, `notes.pdf` â
+`pdf/`, files with no extension â `misc/`. Hidden files and subfolders are
+left alone, and it never overwrites â a clash becomes `notes (1).pdf`.
 
 Pure standard library, no external crates, so it builds fast and runs the
 same on Linux, macOS and Windows.
+
+## Safety
+
+- Preview first: run with `--dry-run` to see the moves before anything changes.
+- It never overwrites — a clash becomes `notes (1).pdf`.
+- It never deletes anything, and it never touches hidden files or subfolders.
+- It only moves files in the folder you pass it, not files in subfolders.
 
 ## Example
 
@@ -41,12 +48,12 @@ That puts a `tidy` binary on your PATH, so you can run `tidy --dry-run` from any
    then close and reopen your terminal.
 2. Copy this folder to your PC, open a terminal in it, and run the same
    `cargo run` commands above. `cargo run -- ~\Downloads --dry-run` works
-   there too — try the dry run first.
+   there too â try the dry run first.
 
 ## What it teaches
 
-- `Result` + `?` for error handling — Rust has no exceptions and no nulls.
-- `PathBuf` / `Path` — file paths that work on every OS.
+- `Result` + `?` for error handling â Rust has no exceptions and no nulls.
+- `PathBuf` / `Path` â file paths that work on every OS.
 - `match` and `Option` instead of long if/else chains.
 - The borrow checker in miniature: everything here is owned, moved or
   borrowed, and the compiler checks it before the program ever runs.
