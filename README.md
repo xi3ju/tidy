@@ -65,3 +65,10 @@ That removes the `tidy` binary. Folders you already sorted stay as they are.
 - `match` and `Option` instead of long if/else chains.
 - The borrow checker in miniature: everything here is owned, moved or
   borrowed, and the compiler checks it before the program ever runs.
+
+## Requirements
+
+- A stable Rust toolchain - install it from https://rustup.rs.
+- No external crates: tidy uses only the pure Rust standard library.
+
+
