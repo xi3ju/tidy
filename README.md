@@ -72,3 +72,12 @@ That removes the `tidy` binary. Folders you already sorted stay as they are.
 - No external crates: tidy uses only the pure Rust standard library.
 
 
+
+## Supported file types
+
+tidy works with any file type -- there is no fixed list. It sorts each file by its extension, lowercased, so `photo.PNG` and `photo.png` both go into `png/`.
+
+- Files with an extension go into a folder named after that extension, for example `pdf/`, `jpg/`, `mp3/` or `zip/`.
+- Files with no extension go into `misc/`.
+- Hidden files (names starting with `.`, like `.gitignore`) are left in place.
+- Folders inside the target folder are left alone -- tidy only moves files, and it does not look inside subfolders.
