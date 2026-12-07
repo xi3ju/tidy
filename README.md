@@ -81,3 +81,16 @@ tidy works with any file type -- there is no fixed list. It sorts each file by i
 - Files with no extension go into `misc/`.
 - Hidden files (names starting with `.`, like `.gitignore`) are left in place.
 - Folders inside the target folder are left alone -- tidy only moves files, and it does not look inside subfolders.
+
+## How dry-run works
+
+Run tidy with `--dry-run` to preview what it would do without moving anything:
+
+```sh
+tidy --dry-run .
+```
+
+- tidy prints one `would move: <file> -> <destination>` line per file instead of moving it.
+- No folders are created and no files are moved.
+- The summary at the end says how many files it `would move` and how many it skipped.
+- Run the same command without `--dry-run` to actually move the files.
