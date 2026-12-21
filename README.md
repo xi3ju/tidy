@@ -1,9 +1,13 @@
-# tidy Ã¢ÂÂ a first Rust project
+# tidy — Rust file organizer CLI
+
+[Source](src/main.rs) · [Package manifest](Cargo.toml)
+
+A standard-library Rust learning project for sorting files by extension. Preview changes with dry-run before moving any files.
 
 A tiny command-line file organizer. It sorts the files in a folder into
-subfolders named after their extension: `photo.png` Ã¢ÂÂ `png/`, `notes.pdf` Ã¢ÂÂ
-`pdf/`, files with no extension Ã¢ÂÂ `misc/`. Hidden files and subfolders are
-left alone, and it never overwrites Ã¢ÂÂ a clash becomes `notes (1).pdf`.
+subfolders named after their extension: `photo.png` → `png/`, `notes.pdf` →
+`pdf/`, files with no extension → `misc/`. Hidden files and subfolders are
+left alone, and it never overwrites — a clash becomes `notes (1).pdf`.
 
 Pure standard library, no external crates, so it builds fast and runs the
 same on Linux, macOS and Windows.
@@ -11,7 +15,7 @@ same on Linux, macOS and Windows.
 ## Safety
 
 - Preview first: run with `--dry-run` to see the moves before anything changes.
-- It never overwrites â a clash becomes `notes (1).pdf`.
+- It never overwrites — a clash becomes `notes (1).pdf`.
 - It never deletes anything, and it never touches hidden files or subfolders.
 - It only moves files in the folder you pass it, not files in subfolders.
 
@@ -56,12 +60,12 @@ That removes the `tidy` binary. Folders you already sorted stay as they are.
    then close and reopen your terminal.
 2. Copy this folder to your PC, open a terminal in it, and run the same
    `cargo run` commands above. `cargo run -- ~\Downloads --dry-run` works
-   there too Ã¢ÂÂ try the dry run first.
+   there too — try the dry run first.
 
 ## What it teaches
 
-- `Result` + `?` for error handling Ã¢ÂÂ Rust has no exceptions and no nulls.
-- `PathBuf` / `Path` Ã¢ÂÂ file paths that work on every OS.
+- `Result` + `?` for error handling — Rust has no exceptions and no nulls.
+- `PathBuf` / `Path` — file paths that work on every OS.
 - `match` and `Option` instead of long if/else chains.
 - The borrow checker in miniature: everything here is owned, moved or
   borrowed, and the compiler checks it before the program ever runs.
@@ -70,7 +74,6 @@ That removes the `tidy` binary. Folders you already sorted stay as they are.
 
 - A stable Rust toolchain - install it from https://rustup.rs.
 - No external crates: tidy uses only the pure Rust standard library.
-
 
 
 ## Supported file types
